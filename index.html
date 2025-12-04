@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro para un Evento</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="page-container">
+        <section class="form-wrapper">
+            <h1>Registro para un Evento</h1>
+            <p class="subtitle">
+                Completa el siguiente formulario para reservar tu lugar en el evento.
+            </p>
+
+            <form id="registroForm" novalidate>
+                <!-- Nombre -->
+                <div class="form-group">
+                    <label for="nombre">Nombre completo <span class="required">*</span></label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ejemplo: Juan Pérez">
+                    <small class="error-msg" id="error-nombre"></small>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Correo electrónico <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+                    <small class="error-msg" id="error-email"></small>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="form-group">
+                    <label for="telefono">Teléfono (10 dígitos) <span class="required">*</span></label>
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        required
+                        pattern="\d{10}"
+                        placeholder="Ejemplo: 5512345678">
+                    <small class="error-msg" id="error-telefono"></small>
+                </div>
+
+                <!-- Fecha de nacimiento -->
+                <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento">
+                    <small class="error-msg" id="error-fechaNacimiento"></small>
+                </div>
+
+                <!-- País (select dinámico) -->
+                <div class="form-group">
+                    <label for="pais">País <span class="required">*</span></label>
+                    <select id="pais" name="pais" required>
+                        <!-- Opciones agregadas dinámicamente con JS -->
+                    </select>
+                    <small class="error-msg" id="error-pais"></small>
+                </div>
+
+                <!-- Tipo de entrada (radio buttons) -->
+                <fieldset class="form-group">
+                    <legend>Tipo de entrada <span class="required">*</span></legend>
+                    <div class="options-group">
+                        <label>
+                            <input type="radio" name="tipoEntrada" value="general">
+                            General
+                        </label>
+                        <label>
+                            <input type="radio" name="tipoEntrada" value="vip">
+                            VIP
+                        </label>
+                        <label>
+                            <input type="radio" name="tipoEntrada" value="estudiante">
+                            Estudiante
+                        </label>
+                    </div>
+                    <small class="error-msg" id="error-tipoEntrada"></small>
+                </fieldset>
+
+                <!-- Talleres (checkbox multiple) -->
+                <fieldset class="form-group">
+                    <legend>Selecciona los talleres a los que te gustaría asistir</legend>
+                    <div class="options-group">
+                        <label>
+                            <input type="checkbox" name="talleres" value="frontend">
+                            Taller de Frontend
+                        </label>
+                        <label>
+                            <input type="checkbox" name="talleres" value="backend">
+                            Taller de Backend
+                        </label>
+                        <label>
+                            <input type="checkbox" name="talleres" value="data">
+                            Taller de Ciencia de Datos
+                        </label>
+                    </div>
+                    <small class="error-msg" id="error-talleres"></small>
+                </fieldset>
+
+                <!-- Archivo de identificación -->
+                <div class="form-group">
+                    <label for="identificacion">Subir identificación (PDF o imagen) <span class="required">*</span></label>
+                    <input
+                        type="file"
+                        id="identificacion"
+                        name="identificacion"
+                        required
+                        accept=".pdf,image/*">
+                    <small class="hint">
+                        Formatos permitidos: PDF, JPG, PNG.
+                    </small>
+                    <small class="error-msg" id="error-identificacion"></small>
+                </div>
+
+                <!-- Comentarios adicionales -->
+                <div class="form-group">
+                    <label for="comentarios">Comentarios adicionales</label>
+                    <textarea
+                        id="comentarios"
+                        name="comentarios"
+                        rows="4"
+                        placeholder="Escribe aquí cualquier requerimiento especial o duda."></textarea>
+                    <small class="error-msg" id="error-comentarios"></small>
+                </div>
+
+                <!-- Mensaje general -->
+                <div id="formMessage" class="form-message" aria-live="polite"></div>
+
+                <!-- Botón de enviar -->
+                <button type="submit" class="btn-submit">Enviar registro</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
